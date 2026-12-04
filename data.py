@@ -2,28 +2,31 @@ import streamlit as st
 import pandas as pd
 import backend
 
-st.title("Data")
-st.divider()
-data = backend.create_df("data/pivot_table.csv")
+st.title("Philadelphia Pothole Data")
+st.caption("Overall and daily pothole reports in Philadelphia.")
 
-st.bar_chart(data, x="Zipcode", y="Count", sort="Count")
+pivot_data = backend.create_df("data/pivot_table.csv")
 
-# --- Search by Date ---
+st.subheader("Total Potholes by Zip Code")
+st.bar_chart(pivot_data, x="Zipcode", y="Count", sort="Count")
+st.caption("Chart 1: Total potholes per zip code.")
+
+st.write("**Average (Mean):**", round(pivot_data["Count"].mean(), 1))
+st.write("**Range:**", pivot_data["Count"].max() - pivot_data["Count"].min())
+st.caption("Central tendency and spread of potholes per zip code.")
+
 st.divider()
-st.subheader("Search by Date")
 
 df = backend.create_df("data/potholes.csv")
+df["clean_date"] = pd.to_datetime(df["date"]).dt.date
 
-df["date"] = pd.to_datetime(df["requested_datetime"]).dt.date
-available_dates = sorted(df["date"].unique())
+st.subheader("Filter by Date")
+picked_date = st.selectbox("Pick a date:", sorted(df["clean_date"].unique()))
 
-picked_date = st.selectbox("Pick a date from the records:", available_dates)
-filtered_df = df[df["date"] == picked_date]
-sorted_df = filtered_df.sort_values(by="requested_datetime")
+filtered_df = df[df["clean_date"] == picked_date]
 
-# Bar chart for date 
-counts = sorted_df["zipcode"].value_counts()
-st.bar_chart(counts)
+st.bar_chart(filtered_df["zipcode"].value_counts())
+st.caption(f"Chart 2: Potholes by zip code on {picked_date}.")
 
-# The table
-st.write(sorted_df)
+st.write(filtered_df)
+st.caption(f"Table 1: Reports from {picked_date}.")
