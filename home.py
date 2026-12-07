@@ -1,6 +1,6 @@
 import streamlit as st
-import pandas as pd
 import backend
+import pandas as pd
 
 st.title("Potholes and Road Hazards in Philadelphia")
 
@@ -18,9 +18,7 @@ st.write(
 
 col1, col2 = st.columns(2)
 with col1:
-    st.image("assets/play.jpg", width=350, caption="Damaged Road Surface in Philadelphia")
-# with col2:
-#     st.image("assets/pothole2.jpg", width=350, caption="Street Repair Crew")
+    st.image("assets/play.jpg", width=350, caption="Damaged road surface in Philadelphia")
 
 st.divider()
 
