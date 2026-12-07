@@ -1,4 +1,4 @@
-objectid,service_request_id,status,service_code,requested_datetime,updated_datetime,expected_datetime,address,zipcode,lat,lon,closed_datetime
+id,service_id,status,code,date,updated_date,expected_date,address,zipcode,lat,lon,closed_date
 5575793,19274561,Closed,SR-ST03,2026-01-01 00:19:08+00,2026-01-05 10:25:56+00,2026-01-05 00:00:00+00,1143 GERRITT ST,0,39.93185884,-75.16361564,2026-01-05 10:25:22+00
 5575794,19274624,Open,SR-PD01,2026-01-01 00:29:45+00,2026-01-02 13:46:46+00,2026-07-08 00:00:00+00,2100 WASHINGTON AVE,1947,39.93918216,-75.17857278,
 5575795,19274629,Open,SR-PD01,2026-01-01 00:30:17+00,2026-01-02 14:21:48+00,2026-07-08 00:00:00+00,3715 CALUMET ST,19102,40.01051369,-75.19551853,
