@@ -9,10 +9,12 @@ df = backend.create_df("data/potholes.csv")
 df = backend.clean_data(df)
 counts = backend.count_zips(df)
 
+# 
 st.subheader("Total Potholes by Zip Code")
 st.bar_chart(counts)
 st.caption("Chart 1: Total pothole reports for each zip code.")
 
+# math statistics
 st.subheader("Quick Facts")
 st.write("**Total reports:**", counts.sum())
 st.write("**Average per zip code:**", round(counts.mean(), 1))
